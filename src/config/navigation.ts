@@ -4,7 +4,7 @@ import type { NavigationItem } from '@/types/navigation'
 export const navigation: NavigationItem[] = [
   {
     label: 'Overview',
-    path: '/',
+    path: '/dashboard',
     description: 'Your connected world at a glance',
   },
   {
