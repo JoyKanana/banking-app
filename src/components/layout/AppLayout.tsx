@@ -10,7 +10,7 @@ export function AppLayout() {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen text-white">
       <Sidebar onOpenNotifications={() => setNotificationsOpen(true)} />
       <MobileHeader
         onOpenMenu={() => setMenuOpen(true)}
