@@ -26,6 +26,12 @@ export const navigation: NavigationItem[] = [
     services: ['personal', 'creator', 'professional'],
   },
   {
+    label: 'Wishlist',
+    path: '/wishlist',
+    description: 'Gifts, goals and shared lists',
+    services: ['personal', 'creator'],
+  },
+  {
     label: 'Privacy & controls',
     path: '/controls',
     description: 'Shield, identity, rules, provenance and circles',
@@ -33,7 +39,7 @@ export const navigation: NavigationItem[] = [
   {
     label: 'Connections',
     path: '/connections',
-    description: 'People, conversations and wishlists',
+    description: 'People and conversations',
     services: ['personal', 'creator'],
   },
   {
