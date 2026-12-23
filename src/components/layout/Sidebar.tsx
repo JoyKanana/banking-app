@@ -13,21 +13,21 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
   const items = visibleNavigation(account.enabledServiceIds)
 
   return (
-    <aside className="fixed left-0 top-0 hidden h-screen w-72 flex-col border-r border-white/10 bg-slate-900/95 p-6 md:flex">
+    <aside className="fixed left-0 top-0 hidden h-screen w-72 flex-col border-r border-[#2d7775]/40 bg-[#175a5b] p-6 md:flex">
       <div>
         <NavLink
           to="/dashboard"
-          className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+          className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a1ac]"
         >
-          <h1 className="text-2xl font-bold tracking-wide">
-            RELAY<span className="text-teal-400">.</span>
+          <h1 className="text-2xl font-bold tracking-wide text-[#fffaf3]">
+            RELAY<span className="text-[#f3a1ac]">.</span>
           </h1>
-          <p className="mt-2 text-xs text-slate-400">YOUR WORLD, CONNECTED.</p>
+          <p className="mt-2 text-xs text-[#c7e8e4]">YOUR WORLD, CONNECTED.</p>
         </NavLink>
 
-        <div className="mt-6 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+        <div className="mt-6 rounded-2xl border border-[#bfe9dd]/25 bg-[#104d4f] p-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-400/15 text-sm font-semibold text-teal-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1bb7ae] text-sm font-semibold text-white">
               {account.profile.displayName
                 .split(' ')
                 .map((part) => part[0])
@@ -35,10 +35,10 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
                 .join('')}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
+              <p className="truncate text-sm font-semibold text-[#fffaf3]">
                 {account.profile.displayName}
               </p>
-              <p className="truncate text-xs text-slate-500">
+              <p className="truncate text-xs text-[#bfe9dd]">
                 {account.profile.operatingCurrency} · {account.profile.country}
               </p>
             </div>
@@ -53,15 +53,15 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
               end={item.path === '/dashboard'}
               className={({ isActive }) =>
                 cn(
-                  'group block rounded-xl px-4 py-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300',
+                  'group block rounded-xl px-4 py-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a1ac]',
                   isActive
-                    ? 'bg-teal-400/10 text-teal-200'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white',
+                    ? 'bg-[#f3a1ac] text-[#2d3336] shadow-[0_10px_24px_rgba(243,161,172,0.18)]'
+                    : 'text-[#cce8e4] hover:bg-[#236c6d] hover:text-[#fffaf3]',
                 )
               }
             >
               <span className="block text-sm font-semibold">{item.label}</span>
-              <span className="mt-0.5 block text-[11px] leading-snug text-slate-500 group-hover:text-slate-400">
+              <span className="mt-0.5 block text-[11px] leading-snug text-[#9dc9c5] group-hover:text-[#dff8f4]">
                 {item.description}
               </span>
             </NavLink>
@@ -73,14 +73,14 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
         <button
           type="button"
           onClick={onOpenNotifications}
-          className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-left transition hover:border-teal-400/30 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+          className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#bfe9dd]/25 bg-[#104d4f] px-4 py-3 text-left transition hover:border-[#f3a1ac]/60 hover:bg-[#236c6d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a1ac]"
         >
-          <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-300">
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-[#d7f2ef]">
             <BellIcon className="h-4 w-4" />
             Activity
           </span>
           {account.unreadCount > 0 && (
-            <span className="rounded-full bg-teal-400 px-2 py-0.5 text-xs font-semibold text-slate-950">
+            <span className="rounded-full bg-[#f3a1ac] px-2 py-0.5 text-xs font-semibold text-[#3b3135]">
               {account.unreadCount}
             </span>
           )}
@@ -88,12 +88,12 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
 
         <NavLink
           to="/account?tab=services"
-          className="block rounded-xl px-4 py-2 text-xs text-slate-500 transition hover:text-teal-300"
+          className="block rounded-xl px-4 py-2 text-xs text-[#bfe9dd] transition hover:text-[#fffaf3]"
         >
           {account.enabledServiceIds.length} services active · Manage
         </NavLink>
 
-        <p className="px-4 text-xs text-slate-600">
+        <p className="px-4 text-xs text-[#8fb8b5]">
           Project Relay · Early preview
         </p>
       </div>
