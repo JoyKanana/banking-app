@@ -254,3 +254,10 @@
     background-color: #f7f2ea;
   }
 }
+
+
+@layer components {
+  .relay-dashboard-shell aside a[aria-current="page"] > span:last-child {
+    color: #6b4b52;
+  }
+}
