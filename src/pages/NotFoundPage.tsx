@@ -11,10 +11,10 @@ export function NotFoundPage() {
       />
 
       <Link
-        to="/"
+        to="/dashboard"
         className="mt-6 inline-flex text-sm font-medium text-teal-300 transition hover:text-teal-200"
       >
-        Back to overview
+        Back to dashboard
       </Link>
     </div>
   )
