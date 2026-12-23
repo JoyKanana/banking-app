@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .db import Base, SessionLocal, engine, settings
 from .models import Account
 from .routes import demo_user, router
+from .international import router as international_router
 
 
 def seed_demo_data() -> None:
@@ -70,6 +71,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(international_router)
 
 
 @app.get("/health")
