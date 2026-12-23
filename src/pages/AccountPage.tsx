@@ -11,6 +11,7 @@ import type {
 import type { CurrencyCode } from '@/domain/money/types'
 import { formatDate, formatMoney } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { ThemePicker } from '@/components/theme/ThemePicker'
 
 type AccountTab =
   | 'profile'
@@ -481,6 +482,7 @@ export function AccountPage() {
 
         {activeTab === 'preferences' && (
           <div className="grid gap-5 xl:grid-cols-2">
+            <ThemePicker />
             <Card>
               <h3 className="text-lg font-semibold">Privacy</h3>
               <p className="mt-1 text-sm text-slate-400">
