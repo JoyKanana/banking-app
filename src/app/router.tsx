@@ -10,6 +10,7 @@ import { MoneyPage } from '@/pages/MoneyPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { PaymentsPage } from '@/pages/PaymentsPage'
+import { RelayControlsPage } from '@/pages/RelayControlsPage'
 
 const routes = [
   {
@@ -19,6 +20,7 @@ const routes = [
       { path: 'money', element: <MoneyPage /> },
       { path: 'payments', element: <PaymentsPage /> },
       { path: 'international', element: <InternationalPaymentsPage /> },
+      { path: 'controls', element: <RelayControlsPage /> },
       { path: 'connections', element: <ConnectionsPage /> },
       { path: 'work', element: <CreatorStudioPage /> },
       { path: 'insights', element: <InsightsPage /> },
