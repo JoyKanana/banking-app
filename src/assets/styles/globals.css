@@ -218,3 +218,39 @@
     animation: none;
   }
 }
+
+
+@layer components {
+  .relay-dashboard-shell {
+    color-scheme: light;
+    --color-white: #fffdfa;
+    --color-slate-950: #f0ebe3;
+    --color-slate-900: #fffdfa;
+    --color-slate-800: #f7f2ea;
+    --color-slate-700: #dbe7e2;
+    --color-slate-600: #9aa9aa;
+    --color-slate-500: #7d8c90;
+    --color-slate-400: #6c7b80;
+    --color-slate-300: #536267;
+    --color-slate-200: #3f5055;
+    --color-slate-100: #26383d;
+    --color-teal-400: #1bb7ae;
+    --color-teal-300: #46d3c9;
+    --color-teal-200: #0f817b;
+    --color-teal-100: #d9f5ef;
+    --color-teal-50: #edf9f5;
+    --color-emerald-400: #1bb7ae;
+    --color-emerald-300: #46d3c9;
+    --color-emerald-200: #0f817b;
+    --color-emerald-100: #d9f5ef;
+    --color-rose-400: #f3a1ac;
+    --color-rose-300: #f7b4bd;
+    --color-rose-200: #fbd7dc;
+    --color-rose-100: #fff1f2;
+    --color-amber-400: #d59b3b;
+    --color-amber-300: #e5b968;
+    --color-amber-200: #8a5a22;
+    --color-amber-100: #fff7df;
+    background-color: #f7f2ea;
+  }
+}

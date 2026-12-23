@@ -10,14 +10,14 @@ export function AppLayout() {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="relay-dashboard-shell min-h-screen bg-[#f7f2ea] text-[#26383d]">
       <Sidebar onOpenNotifications={() => setNotificationsOpen(true)} />
       <MobileHeader
         onOpenMenu={() => setMenuOpen(true)}
         onOpenNotifications={() => setNotificationsOpen(true)}
       />
 
-      <main className="min-h-screen p-5 pb-16 md:ml-72 md:p-10">
+      <main className="min-h-screen bg-[#f7f2ea] p-5 pb-16 md:ml-72 md:p-10">
         <div className="mx-auto w-full max-w-7xl">
           <Outlet />
         </div>
