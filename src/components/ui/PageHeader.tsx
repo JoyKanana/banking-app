@@ -18,10 +18,10 @@ export function PageHeader({
     <header className="flex flex-wrap items-end justify-between gap-6">
       <div>
         <Badge>{eyebrow}</Badge>
-        <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#26383d] sm:text-4xl">
           {title}
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6c7b80] sm:text-base">
           {description}
         </p>
       </div>
