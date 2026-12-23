@@ -24,7 +24,6 @@ type ConnectionsTab = 'people' | 'conversations' | 'wishlist'
 const tabs: { id: ConnectionsTab; label: string }[] = [
   { id: 'people', label: 'People' },
   { id: 'conversations', label: 'Conversations' },
-  { id: 'wishlist', label: 'Wishlist' },
 ]
 
 type Person = {
@@ -222,7 +221,7 @@ export function ConnectionsPage() {
       <PageHeader
         eyebrow="Connections"
         title="People, conversations and the things you share."
-        description="Keep relationships, payment context and wishlists together. Conversations are demo-only until a messaging backend is connected."
+        description="Keep relationships and payment context together. Conversations are demo-only until a messaging backend is connected."
         actions={
           activeTab === 'wishlist' ? (
             <>
