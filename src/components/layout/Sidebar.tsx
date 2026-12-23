@@ -16,7 +16,7 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
     <aside className="fixed left-0 top-0 hidden h-screen w-72 flex-col border-r border-white/10 bg-slate-900/95 p-6 md:flex">
       <div>
         <NavLink
-          to="/"
+          to="/dashboard"
           className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
         >
           <h1 className="text-2xl font-bold tracking-wide">
@@ -50,7 +50,7 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === '/dashboard'}
               className={({ isActive }) =>
                 cn(
                   'group block rounded-xl px-4 py-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300',
