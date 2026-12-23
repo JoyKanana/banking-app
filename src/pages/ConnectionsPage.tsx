@@ -217,7 +217,7 @@ export function ConnectionsPage() {
   }
 
   return (
-    <>
+    <div className="relay-connections-page">
       <PageHeader
         eyebrow="Connections"
         title="People, conversations and the things you share."
@@ -231,7 +231,7 @@ export function ConnectionsPage() {
               <Button onClick={wishlist.openAddGift}>Add a gift</Button>
             </>
           ) : (
-            <Button onClick={() => setTab('conversations')}>
+            <Button variant="secondary" onClick={() => setTab('conversations')}>
               Open conversations
             </Button>
           )
@@ -256,16 +256,18 @@ export function ConnectionsPage() {
       <div className="mt-6">
         {activeTab === 'people' && (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {people.map((person) => (
-              <Card key={person.id}>
+            {people.map((person, index) => (
+              <Card
+                key={person.id}
+                className={
+                  index % 2 === 0
+                    ? 'border-[#f4c9cf] bg-[#fff1f2]'
+                    : 'border-[#bfe8dd] bg-[#edf9f5]'
+                }
+              >
                 <div className="flex items-start gap-3">
                   <span
-                    className={cn(
-                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
-                      person.tone === 'teal' && 'bg-teal-400/15 text-teal-300',
-                      person.tone === 'violet' && 'bg-violet-400/15 text-violet-300',
-                      person.tone === 'amber' && 'bg-amber-400/15 text-amber-300',
-                    )}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1bb7ae] text-sm font-semibold text-white shadow-[0_8px_18px_rgba(27,183,174,0.2)]"
                   >
                     {person.name
                       .split(' ')
@@ -290,7 +292,7 @@ export function ConnectionsPage() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button
                     size="sm"
-                    variant="secondary"
+                    variant="primary"
                     onClick={() => {
                       const existing = conversations.find(
                         (conversation) =>
@@ -304,7 +306,7 @@ export function ConnectionsPage() {
                   </Button>
                   <Link
                     to="/payments?tab=send"
-                    className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-teal-400/40 hover:text-teal-200"
+                    className="inline-flex items-center justify-center rounded-xl border border-transparent bg-[#1bb7ae] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_8px_18px_rgba(27,183,174,0.16)] transition hover:bg-[#0fa49c]"
                   >
                     Send money
                   </Link>
@@ -326,8 +328,8 @@ export function ConnectionsPage() {
                     className={cn(
                       'w-full rounded-xl px-3 py-3 text-left transition',
                       conversation.id === activeConversation.id
-                        ? 'bg-teal-400/10'
-                        : 'hover:bg-white/5',
+                        ? 'bg-[#f3a1ac]/25 text-[#3b3135]'
+                        : 'hover:bg-[#e5f4f0]',
                     )}
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -335,7 +337,7 @@ export function ConnectionsPage() {
                         {conversation.name}
                       </p>
                       {conversation.unread > 0 && (
-                        <span className="rounded-full bg-teal-400 px-2 py-0.5 text-[10px] font-semibold text-slate-950">
+                        <span className="rounded-full bg-[#f3a1ac] px-2 py-0.5 text-[10px] font-semibold text-[#3b3135]">
                           {conversation.unread}
                         </span>
                       )}
@@ -352,7 +354,7 @@ export function ConnectionsPage() {
             </Card>
 
             <Card className="flex min-h-[520px] flex-col">
-              <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="flex items-start justify-between gap-3 border-b border-[#dbe7e2] pb-4">
                 <div>
                   <h3 className="text-lg font-semibold">
                     {activeConversation.name}
@@ -361,7 +363,7 @@ export function ConnectionsPage() {
                     {activeConversation.relationship} · demo conversation
                   </p>
                 </div>
-                <Badge className="border-amber-400/25 bg-amber-400/5 px-2.5 py-0.5 text-[10px] text-amber-200">
+                <Badge className="border-[#edc98e] bg-[#fff7df] px-2.5 py-0.5 text-[10px] text-[#8a5a22]">
                   No live messaging backend
                 </Badge>
               </div>
@@ -373,8 +375,8 @@ export function ConnectionsPage() {
                     className={cn(
                       'max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
                       message.from === 'me'
-                        ? 'ml-auto bg-teal-400/10 text-teal-100'
-                        : 'bg-slate-950/70 text-slate-300',
+                        ? 'ml-auto bg-[#d9f5ef] text-[#176f6b]'
+                        : 'bg-[#f2eee8] text-[#405056]',
                     )}
                   >
                     {message.text}
@@ -387,13 +389,13 @@ export function ConnectionsPage() {
 
               <form
                 onSubmit={sendMessage}
-                className="flex items-center gap-2 border-t border-white/10 pt-4"
+                className="flex items-center gap-2 border-t border-[#dbe7e2] pt-4"
               >
                 <input
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder="Write a demo message"
-                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
+                  className="min-w-0 flex-1 rounded-xl border border-[#dbe7e2] bg-[#faf7f2] px-3 py-2.5 text-sm text-[#26383d] placeholder:text-[#8a989b] focus:border-[#1bb7ae] focus:outline-none focus:ring-2 focus:ring-[#1bb7ae]/20"
                 />
                 <Button type="submit">Send</Button>
               </form>
@@ -458,6 +460,6 @@ export function ConnectionsPage() {
           </>
         )}
       </div>
-    </>
+    </div>
   )
 }
