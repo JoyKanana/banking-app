@@ -115,13 +115,18 @@
 }
 
 @layer base {
+  :root {
+    --relay-rosy-brown: #b8877d;
+  }
+
   html {
     color-scheme: light;
-    background-color: var(--color-slate-950);
+    background-color: var(--relay-rosy-brown);
   }
 
   body {
     @apply min-h-screen bg-slate-950 font-sans text-slate-100 antialiased;
+    background-color: var(--relay-rosy-brown);
   }
 
   #root {
