@@ -14,19 +14,19 @@ export function MobileNav({ onClose }: MobileNavProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm md:hidden"
+      className="fixed inset-0 z-50 bg-[#0d3e40]/70 backdrop-blur-sm md:hidden"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
       role="presentation"
     >
-      <aside className="flex h-full w-[86%] max-w-sm flex-col border-r border-white/10 bg-slate-900 p-6 shadow-2xl">
+      <aside className="flex h-full w-[86%] max-w-sm flex-col border-r border-[#2d7775]/40 bg-[#175a5b] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-wide">
-              RELAY<span className="text-teal-400">.</span>
+            <h1 className="text-2xl font-bold tracking-wide text-[#fffaf3]">
+              RELAY<span className="text-[#f3a1ac]">.</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#bfe9dd]">
               {account.profile.displayName} · {account.profile.country}
             </p>
           </div>
@@ -34,7 +34,7 @@ export function MobileNav({ onClose }: MobileNavProps) {
             type="button"
             onClick={onClose}
             aria-label="Close navigation"
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+            className="rounded-lg p-2 text-[#d7f2ef] transition hover:bg-[#236c6d] hover:text-[#fffaf3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a1ac]"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -49,15 +49,15 @@ export function MobileNav({ onClose }: MobileNavProps) {
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-xl px-4 py-3 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300',
+                  'block rounded-xl px-4 py-3 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a1ac]',
                   isActive
-                    ? 'bg-teal-400/10 text-teal-200'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white',
+                    ? 'bg-[#f3a1ac] text-[#2d3336] shadow-[0_10px_24px_rgba(243,161,172,0.18)]'
+                    : 'text-[#cce8e4] hover:bg-[#236c6d] hover:text-[#fffaf3]',
                 )
               }
             >
               <span className="block text-sm font-semibold">{item.label}</span>
-              <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">
+              <span className="mt-0.5 block text-[11px] leading-snug text-[#9dc9c5]">
                 {item.description}
               </span>
             </NavLink>
@@ -67,7 +67,7 @@ export function MobileNav({ onClose }: MobileNavProps) {
         <NavLink
           to="/account?tab=services"
           onClick={onClose}
-          className="mt-4 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-300 transition hover:border-teal-400/30 hover:text-teal-200"
+          className="mt-4 rounded-xl border border-[#bfe9dd]/25 bg-[#104d4f] px-4 py-3 text-sm text-[#d7f2ef] transition hover:border-[#f3a1ac]/60 hover:text-[#fffaf3]"
         >
           Manage services
         </NavLink>
