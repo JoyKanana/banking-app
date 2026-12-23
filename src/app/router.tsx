@@ -10,7 +10,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { PaymentsPage } from '@/pages/PaymentsPage'
 
-export const router = createBrowserRouter([
+const routes = [
   {
     element: <AppLayout />,
     children: [
@@ -25,7 +25,7 @@ export const router = createBrowserRouter([
       { path: 'wallet', element: <Navigate to="/money" replace /> },
       {
         path: 'creator-studio',
-        loader: ({ request }) => {
+        loader: ({ request }: { request: Request }) => {
           const url = new URL(request.url)
           return redirect(`/work${url.search}`)
         },
@@ -36,4 +36,8 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes, {
+  basename: '/banking-app',
+})
