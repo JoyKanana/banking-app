@@ -41,6 +41,48 @@ export type InternationalQuote = {
   quoted_at: string
 }
 
+export type ShieldSettings = {
+  hide_balances: boolean
+  neutral_notifications: boolean
+  mask_descriptions: boolean
+  recipient_warnings: boolean
+  access_history: boolean
+}
+
+export type IdentitySettings = {
+  active_profile: 'personal' | 'professional'
+  show_verification_badge: boolean
+  allow_professional_links: boolean
+}
+
+export type IncomeRule = {
+  id: string
+  label: string
+  percentage: number
+}
+
+export type Circle = {
+  id: string
+  name: string
+  purpose: string
+  permission: string
+  members: number
+  expires_at: string | null
+  created_at: string
+}
+
+export type BalanceProvenance = {
+  account_id: string
+  currency: string
+  available_minor: number
+  pending_minor: number
+  reserved_minor: number
+  last_reconciled_at: string
+  entries_needing_review: number
+  sources: Array<{ label: string; amount_minor: number; status: string }>
+  demo_mode: boolean
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
@@ -70,6 +112,37 @@ export const relayApi = {
     rail: InternationalRail
   }) =>
     request<InternationalQuote>('/api/v1/international-payments/quote', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  getShieldSettings: () => request<ShieldSettings>('/api/v1/controls/shield'),
+  updateShieldSettings: (payload: ShieldSettings) =>
+    request<ShieldSettings>('/api/v1/controls/shield', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  getIdentitySettings: () =>
+    request<IdentitySettings>('/api/v1/controls/identity'),
+  updateIdentitySettings: (payload: IdentitySettings) =>
+    request<IdentitySettings>('/api/v1/controls/identity', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  getIncomeRules: () => request<{ rules: IncomeRule[] }>('/api/v1/controls/rules'),
+  updateIncomeRules: (payload: { rules: IncomeRule[] }) =>
+    request<{ rules: IncomeRule[] }>('/api/v1/controls/rules', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  getBalanceProvenance: (accountId: string) =>
+    request<BalanceProvenance>(`/api/v1/controls/provenance/${accountId}`),
+  getCircles: () => request<Circle[]>('/api/v1/controls/circles'),
+  createCircle: (payload: {
+    name: string
+    purpose: string
+    permission: string
+  }) =>
+    request<Circle>('/api/v1/controls/circles', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
