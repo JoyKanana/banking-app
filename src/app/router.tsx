@@ -5,6 +5,7 @@ import { ConnectionsPage } from '@/pages/ConnectionsPage'
 import { CreatorStudioPage } from '@/pages/CreatorStudioPage'
 import { DiscoverPage } from '@/pages/DiscoverPage'
 import { InsightsPage } from '@/pages/InsightsPage'
+import { InternationalPaymentsPage } from '@/pages/InternationalPaymentsPage'
 import { MoneyPage } from '@/pages/MoneyPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OverviewPage } from '@/pages/OverviewPage'
@@ -17,6 +18,7 @@ const routes = [
       { index: true, element: <OverviewPage /> },
       { path: 'money', element: <MoneyPage /> },
       { path: 'payments', element: <PaymentsPage /> },
+      { path: 'international', element: <InternationalPaymentsPage /> },
       { path: 'connections', element: <ConnectionsPage /> },
       { path: 'work', element: <CreatorStudioPage /> },
       { path: 'insights', element: <InsightsPage /> },
