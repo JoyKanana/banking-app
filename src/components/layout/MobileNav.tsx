@@ -45,7 +45,7 @@ export function MobileNav({ onClose }: MobileNavProps) {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === '/dashboard'}
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
