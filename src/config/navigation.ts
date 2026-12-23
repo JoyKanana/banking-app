@@ -20,6 +20,12 @@ export const navigation: NavigationItem[] = [
     services: ['personal'],
   },
   {
+    label: 'International',
+    path: '/international',
+    description: 'Card checkout, remittance and M-Pesa payouts',
+    services: ['personal', 'creator', 'professional'],
+  },
+  {
     label: 'Connections',
     path: '/connections',
     description: 'People, conversations and wishlists',
