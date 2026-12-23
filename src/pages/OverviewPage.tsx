@@ -65,7 +65,7 @@ export function OverviewPage() {
     { label: 'Move money', to: '/money?tab=move' },
     { label: 'Request payment', to: '/payments?tab=requests' },
     { label: 'Creator payout', to: '/work?section=payouts' },
-    { label: 'Open wishlist', to: '/connections?tab=wishlist' },
+    { label: 'Open wishlist', to: '/wishlist' },
   ].filter((action) => {
     if (action.to.startsWith('/work')) {
       return account.enabledServiceIds.includes('creator')
@@ -268,7 +268,7 @@ export function OverviewPage() {
           <div className="flex items-baseline justify-between">
             <h3 className="text-lg font-semibold">Connections</h3>
             <Link
-              to="/connections?tab=wishlist"
+              to="/wishlist"
               className="text-xs font-medium text-teal-300 hover:text-teal-200"
             >
               Open wishlist
