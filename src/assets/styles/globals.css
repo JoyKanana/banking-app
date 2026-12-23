@@ -126,7 +126,8 @@
 
   body {
     @apply min-h-screen bg-slate-950 font-sans text-slate-100 antialiased;
-    background-color: var(--relay-rosy-brown);
+    background: linear-gradient(135deg, #d79ca2 0%, #f1b49b 42%, #c4a6d9 100%);
+    background-attachment: fixed;
   }
 
   #root {
