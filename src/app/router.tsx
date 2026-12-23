@@ -11,6 +11,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { PaymentsPage } from '@/pages/PaymentsPage'
 import { RelayControlsPage } from '@/pages/RelayControlsPage'
+import { WishlistPage } from '@/pages/WishlistPage'
 
 const routes = [
   {
@@ -21,6 +22,7 @@ const routes = [
       { path: 'payments', element: <PaymentsPage /> },
       { path: 'international', element: <InternationalPaymentsPage /> },
       { path: 'controls', element: <RelayControlsPage /> },
+      { path: 'wishlist', element: <WishlistPage /> },
       { path: 'connections', element: <ConnectionsPage /> },
       { path: 'work', element: <CreatorStudioPage /> },
       { path: 'insights', element: <InsightsPage /> },
@@ -34,7 +36,6 @@ const routes = [
           return redirect(`/work${url.search}`)
         },
       },
-      { path: 'wishlist', element: <Navigate to="/connections?tab=wishlist" replace /> },
       { path: 'messages', element: <Navigate to="/connections?tab=conversations" replace /> },
       { path: 'business', element: <Navigate to="/work?section=storefront" replace /> },
       { path: '*', element: <NotFoundPage /> },

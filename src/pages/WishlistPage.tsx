@@ -8,10 +8,10 @@ import {
   WishlistTabs,
   WishlistToolbar,
 } from '@/features/wishlist/components'
-import { useWishlistState } from '@/features/wishlist/hooks/useWishlistState'
+import { useWishlist } from '@/features/wishlist/hooks/WishlistProvider'
 
 export function WishlistPage() {
-  const wishlist = useWishlistState()
+  const wishlist = useWishlist()
 
   return (
     <>
